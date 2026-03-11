@@ -1,0 +1,69 @@
+/* BalanceSummary — kartu saldo, total income, total expense */
+
+.balance-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: var(--shadow-elevated);
+  color: var(--color-text-inverse);
+  font-family: var(--font-family-base);
+}
+
+.balance-summary__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  opacity: 0.85;
+}
+
+.balance-summary__amount {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.balance-summary__amount--negative {
+  color: #ffcccc;
+}
+
+.balance-summary__details {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.balance-summary__detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.balance-summary__detail-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  opacity: 0.8;
+}
+
+.balance-summary__detail-amount {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 480px) {
+  .balance-summary {
+    padding: var(--spacing-md);
+  }
+
+  .balance-summary__amount {
+    font-size: var(--font-size-xl);
+  }
+
+  .balance-summary__details {
+    flex-direction: column;
+  }
+}

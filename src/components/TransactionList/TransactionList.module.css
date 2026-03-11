@@ -1,0 +1,173 @@
+/* TransactionList + TransactionItem — daftar transaksi */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-base);
+}
+
+.list__empty {
+  padding: var(--spacing-xl);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-disabled);
+}
+
+/* TransactionItem */
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-fast);
+  list-style: none;
+}
+
+.item:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.item__main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.item__type {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.item__type--income {
+  background-color: var(--color-income-bg);
+  color: var(--color-income);
+}
+
+.item__type--expense {
+  background-color: var(--color-expense-bg);
+  color: var(--color-expense);
+}
+
+.item__amount {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.item__amount--income {
+  color: var(--color-income);
+}
+
+.item__amount--expense {
+  color: var(--color-expense);
+}
+
+.item__details {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex: 2;
+  min-width: 0;
+}
+
+.item__category {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-bg);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.item__date {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.item__note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.item__actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.item__btn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.item__btn--edit {
+  color: var(--color-primary);
+  border-color: var(--color-primary-bg);
+}
+
+.item__btn--edit:hover {
+  background-color: var(--color-primary-bg);
+}
+
+.item__btn--delete {
+  color: var(--color-expense);
+  border-color: var(--color-expense-bg);
+}
+
+.item__btn--delete:hover {
+  background-color: var(--color-expense-bg);
+}
+
+@media (max-width: 480px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item__details {
+    flex-wrap: wrap;
+  }
+
+  .item__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .item__note {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 769px) {
+  .item {
+    flex-wrap: nowrap;
+  }
+
+  .item__note {
+    max-width: 300px;
+  }
+}
